@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Akarsh Samudrala | Video Editor</title>
+  <meta name="claude:search" content="A personal portfolio website for a video editor, social media manager and content creator. Visitors watch two showcased video edits, read a short introduction, browse services and get in touch through Instagram, WhatsApp or email. Cream background, bold black type and electric-blue accents, styled like a video-editing timeline with a moving playhead.">
+  <meta name="description" content="Akarsh Samudrala is a video editor, social media manager and content creator from India, editing in Adobe Premiere Pro. Watch his edits and get in touch for freelance work.">
+  <meta name="author" content="Akarsh Samudrala">
+  <meta name="keywords" content="Akarsh Samudrala, video editor, video editor India, freelance video editor, Premiere Pro editor, reels editor, social media manager, content creator">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#F2EDE2">
+
+  <!-- Open Graph / social previews -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Akarsh Samudrala | Video Editor">
+  <meta property="og:description" content="Video Editor · Social Media Manager · Content Creator. Watch my edits and let's talk.">
+  <meta property="og:locale" content="en_IN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Akarsh Samudrala | Video Editor">
+  <meta name="twitter:description" content="Video Editor · Social Media Manager · Content Creator.">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23F2EDE2%22/%3E%3Cpath%20d%3D%22M16%2010h32v14L32%2034%2016%2024z%22%20fill%3D%22%232440FF%22/%3E%3Crect%20x%3D%2229.5%22%20y%3D%2230%22%20width%3D%225%22%20height%3D%2226%22%20fill%3D%22%232440FF%22/%3E%3C/svg%3E" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,400..800&display=swap" rel="stylesheet">
+  <style>
+/*
+  VOICE   Confident, crisp, a little playful: an editor's workspace, not a résumé.
+  IDEA    The page behaves like a Premiere Pro timeline: ruler, playhead, timecode, tracks and clips.
+  PICTURE A sweeping electric-blue playhead that reveals the name and scrubs a three-track timeline.
+  COLOUR  Cream paper, pure black ink, one electric blue. Same palette day and night.
+  TYPE    Archivo variable throughout; the width axis (62–125) does the expressive work.
+*/
+
+:root {
+  color-scheme: light;
+  --paper: #F2EDE2;
+  --paper-2: #E7E0D0;
+  --paper-3: #FBF8F1;
+  --ink: #000;
+  --ink-2: #1C1B19;
+  --muted: #5B5548;
+  --rule: #CBC2AF;
+  --blue: #2440FF;
+  --blue-deep: #1328C9;
+  --blue-soft: #DCE1FF;
+
+  --wrap: 1240px;
+  --pad: max(5vw, 18px);
+  --radius: 14px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --nav-h: 68px;
+}
+:root[data-theme=dark], :root[data-theme=light] { color-scheme: light; }
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 12px); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 17px/1.6 "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-variation-settings: "wdth" 100;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+img, video, svg { display: block; max-width: 100%; }
+[hidden] { display: none !important; }
+a { color: inherit; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+p { margin: 0; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+::selection { background: var(--blue); color: #fff; }
+
+.wrap { max-width: var(--wrap); margin-inline: auto; }
+.band { padding: clamp(72px, 10vw, 140px) var(--pad); }
+
+.skip {
+  position: absolute; left: 12px; top: -60px; z-index: 100;
+  background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 8px; text-decoration: none;
+}
+.skip:focus { top: 12px; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  --bg: var(--ink); --fg: #fff;
+  position: relative; isolation: isolate; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 0 26px;
+  border: 2px solid var(--ink); border-radius: 999px;
+  background: var(--bg); color: var(--fg);
+  font: inherit; font-weight: 700; font-size: 16px; letter-spacing: .005em;
+  font-variation-settings: "wdth" 108;
+  text-decoration: none; cursor: pointer;
+  transition: transform .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease);
+}
+.btn svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
+/* wipe fill, like a clip sliding in */
+.btn::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--wipe, var(--blue));
+  transform: translateX(-101%);
+  transition: transform .45s var(--ease);
+}
+.btn:hover::before, .btn:focus-visible::before { transform: translateX(0); }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--ink); }
+.btn:active { transform: translateY(1px); box-shadow: 0 0 0 var(--ink); }
+
+.btn-blue { --bg: var(--blue); --fg: #fff; --wipe: var(--ink); border-color: var(--ink); }
+.btn-ink  { --bg: var(--ink);  --fg: #fff; --wipe: var(--blue); }
+.btn-line { --bg: transparent; --fg: var(--ink); --wipe: var(--ink); }
+.btn-line:hover, .btn-line:focus-visible { color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* =========================================================
+   NAV
+   ========================================================= */
+.nav {
+  position: fixed; inset: 0 0 auto; z-index: 50;
+  height: var(--nav-h);
+  padding-inline: var(--pad);
+  transition: background .3s, box-shadow .3s;
+}
+.nav.scrolled {
+  background: color-mix(in srgb, var(--paper) 86%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: 0 1px 0 var(--rule);
+}
+.nav-in {
+  max-width: var(--wrap); height: 100%; margin-inline: auto;
+  display: flex; align-items: center; gap: 28px;
+}
+.logo {
+  position: relative; z-index: 2;
+  display: inline-flex; align-items: center; gap: 10px;
+  font-weight: 900; font-size: 22px; letter-spacing: -.01em; text-decoration: none;
+  font-variation-settings: "wdth" 125;
+}
+.logo-mark {
+  width: 14px; height: 22px; position: relative;
+  border-left: 3px solid var(--blue);
+}
+.logo-mark::before { /* playhead cap */
+  content: ""; position: absolute; left: -9.5px; top: -4px;
+  border: 8px solid transparent; border-top: 9px solid var(--blue); border-bottom: 0;
+}
+.nav-links { display: flex; gap: 4px; margin-left: auto; }
+.nav-links a {
+  position: relative; padding: 10px 14px; border-radius: 999px;
+  text-decoration: none; font-weight: 600; font-size: 15px;
+  transition: background .25s, color .25s;
+}
+.nav-links a:hover { background: var(--ink); color: #fff; }
+.nav-links .nav-ig { display: none; }
+.nav-cta { min-height: 44px; padding: 0 20px; font-size: 15px; }
+.menu-btn { display: none; }
+
+@media (max-width: 860px) {
+  .nav-cta { display: none; }
+  .menu-btn {
+    display: grid; place-content: center; gap: 6px;
+    margin-left: auto; width: 48px; height: 48px; border-radius: 50%;
+    border: 2px solid var(--ink); background: var(--paper); cursor: pointer; position: relative; z-index: 2;
+  }
+  .menu-btn span { display: block; width: 20px; height: 2.5px; background: var(--ink); transition: transform .35s var(--ease); }
+  .menu-btn[aria-expanded=true] span:first-child { transform: translateY(4.25px) rotate(45deg); }
+  .menu-btn[aria-expanded=true] span:last-child  { transform: translateY(-4.25px) rotate(-45deg); }
+
+  .nav-links {
+    position: fixed; inset: 0; z-index: 1;
+    flex-direction: column; justify-content: center; gap: 6px;
+    padding: 90px var(--pad) 40px; margin: 0;
+    background: var(--paper);
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path .55s var(--ease);
+    visibility: hidden;
+  }
+  .nav-links.open { clip-path: inset(0 0 0 0); visibility: visible; }
+  .nav-links a {
+    font-size: clamp(36px, 11vw, 64px); font-weight: 900; line-height: 1.1;
+    font-variation-settings: "wdth" 118; padding: 6px 0; border-radius: 0;
+    border-bottom: 2px solid var(--ink);
+  }
+  .nav-links a:hover { background: none; color: var(--blue); }
+  .nav-links .nav-ig { display: block; color: var(--blue); }
+  body.menu-open { overflow: hidden; }
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: calc(var(--nav-h) + 8px) var(--pad) 28px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 50% at 85% 30%, rgb(36 64 255 / .10), transparent 70%),
+    var(--paper);
+}
+/* viewfinder corner marks */
+.hero::before, .hero::after {
+  content: ""; position: absolute; width: 28px; height: 28px; pointer-events: none;
+  border: 2px solid var(--ink); opacity: .35;
+}
+.hero::before { left: calc(var(--pad) - 14px); top: calc(var(--nav-h) + 50px); border-right: 0; border-bottom: 0; }
+.hero::after  { right: calc(var(--pad) - 14px); top: calc(var(--nav-h) + 50px); border-left: 0; border-bottom: 0; }
+
+.ruler {
+  position: relative; height: 30px;
+  max-width: var(--wrap); width: 100%; margin-inline: auto;
+  border-bottom: 2px solid var(--ink);
+  background-image:
+    repeating-linear-gradient(90deg, var(--ink) 0 1.5px, transparent 1.5px 100%),
+    repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 100%);
+  background-size: 100px 14px, 20px 6px;
+  background-position: 0 100%, 0 100%;
+  background-repeat: repeat-x;
+}
+.ruler span {
+  position: absolute; top: 0; transform: translateX(4px);
+  font-size: 11px; font-weight: 600; color: var(--muted);
+  font-variant-numeric: tabular-nums; letter-spacing: .02em;
+}
+
+.hero-body {
+  align-self: center;
+  max-width: var(--wrap); width: 100%; margin-inline: auto;
+  padding-block: clamp(22px, 4vh, 48px);
+  position: relative; z-index: 2;
+}
+.status {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 8px 16px 8px 12px; border: 2px solid var(--ink); border-radius: 999px;
+  background: var(--paper-3);
+  font-weight: 600; font-size: 14px;
+  margin-bottom: clamp(18px, 3vh, 30px);
+}
+.rec {
+  width: 10px; height: 10px; border-radius: 50%; background: #E5202E; flex: none;
+  box-shadow: 0 0 0 0 rgb(229 32 46 / .5);
+  animation: rec 1.6s ease-out infinite;
+}
+@keyframes rec { 0% { box-shadow: 0 0 0 0 rgb(229 32 46 / .5); } 100% { box-shadow: 0 0 0 10px rgb(229 32 46 / 0); } }
+
+.hero-name {
+  font-weight: 900;
+  line-height: .9;
+  letter-spacing: -.02em;
+  margin-left: -.04em;
+}
+.hero-name .line { display: block; white-space: nowrap; }
+.hero-name .line:first-child {
+  font-size: clamp(42px, 7.4vw, 108px);
+  font-variation-settings: "wdth" 100;
+  font-weight: 800;
+  margin-bottom: .12em;
+}
+.hero-name .line-big {
+  font-size: clamp(76px, 17.4vw, 250px);
+  font-variation-settings: "wdth" 125;
+}
+/* each letter starts trimmed to the left, then stretches open as the playhead passes */
+.hero-name .ch {
+  display: inline-block;
+  transform-origin: 0 100%;
+  opacity: 0;
+  transform: scaleX(.2);
+  transition: opacity .25s linear, transform .7s var(--ease), color .3s;
+}
+.hero-name .ch.in { opacity: 1; transform: none; }
+.hero-name .line-big .ch:hover { color: var(--blue); }
+.hero-name .sp { display: inline-block; width: .25em; }
+
+.hero-roles {
+  margin-top: clamp(20px, 3.4vh, 34px);
+  font-size: clamp(17px, 2.1vw, 26px);
+  font-weight: 600;
+  font-variation-settings: "wdth" 110;
+  letter-spacing: -.005em;
+}
+.hero-roles i { font-style: normal; color: var(--blue); padding: 0 .35em; font-weight: 900; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: clamp(24px, 4vh, 40px); }
+
+/* Timeline panel */
+.timeline {
+  position: relative; z-index: 1;
+  max-width: var(--wrap); width: 100%; margin-inline: auto;
+  background: var(--ink); color: #fff;
+  border-radius: 12px;
+  padding: 10px 10px 12px;
+  display: grid; gap: 6px;
+  box-shadow: 0 18px 40px -22px rgb(0 0 0 / .55);
+}
+.track { display: grid; grid-template-columns: 38px 1fr; gap: 8px; align-items: center; }
+.track-id {
+  height: 34px; display: grid; place-items: center;
+  border-radius: 6px; background: #26251F; color: #CFC8B8;
+  font-size: 12px; font-weight: 700;
+}
+.lane { position: relative; height: 34px; background: #121210; border-radius: 6px; overflow: hidden; }
+.clip {
+  position: absolute; top: 3px; bottom: 3px; left: var(--x); width: var(--w);
+  border-radius: 5px; padding: 0 10px;
+  display: flex; align-items: center;
+  font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-variation-settings: "wdth" 105;
+}
+.clip-blue  { background: var(--blue); }
+.clip-ink   { background: #4E4A40; }
+.clip-title { background: var(--paper); color: var(--ink); }
+.clip-audio { background: #1D2A6B; padding: 0 4px; }
+.clip-audio .wave { width: 100%; height: 100%; fill: #8FA0FF; }
+.timeline .track:last-child .lane, .timeline .track:last-child .track-id { height: 40px; }
+
+/* Playhead */
+.playhead {
+  position: absolute; z-index: 1; pointer-events: none;
+  top: calc(var(--nav-h) + 8px);
+  bottom: 28px;
+  left: 0; width: 2px; margin-left: -1px;
+  background: var(--blue);
+  transform: translateX(var(--px, -10px));
+  will-change: transform;
+}
+.playhead::before { /* cap */
+  content: ""; position: absolute; top: 0; left: -8px;
+  width: 18px; height: 22px; background: var(--blue);
+  clip-path: polygon(0 0, 100% 0, 100% 60%, 50% 100%, 0 60%);
+}
+.tc {
+  position: absolute; top: 28px; left: 10px;
+  padding: 4px 8px; border-radius: 6px;
+  background: var(--blue); color: #fff;
+  font-size: 12px; font-weight: 700; white-space: nowrap;
+  font-variant-numeric: tabular-nums; letter-spacing: .02em;
+}
+.playhead.flip .tc { left: auto; right: 10px; }
+.hero.scrubbing { cursor: ew-resize; }
+
+@media (max-width: 700px) {
+  .hero { min-height: auto; padding-bottom: 20px; }
+  .hero-body { padding-block: 40px 36px; }
+  .hero-name .line:first-child { font-size: clamp(40px, 13vw, 64px); }
+  .hero-name .line-big { font-size: clamp(64px, 22.5vw, 150px); font-variation-settings: "wdth" 104; }
+  .hero-ctas .btn { flex: 1 1 200px; }
+  .timeline { padding: 8px; gap: 5px; }
+  .track { grid-template-columns: 30px 1fr; gap: 6px; }
+  .track-id, .lane { height: 28px; }
+  .timeline .track:last-child .lane, .timeline .track:last-child .track-id { height: 32px; }
+  .clip { font-size: 11px; padding: 0 7px; }
+  .hero::before, .hero::after { display: none; }
+  .playhead { bottom: 20px; }
+}
+
+/* =========================================================
+   FILM STRIP
+   ========================================================= */
+.strip {
+  --hole: 10px;
+  position: relative; overflow: hidden;
+  background: var(--ink); color: var(--paper);
+  padding: 22px 0;
+}
+.strip::before, .strip::after { /* sprocket holes */
+  content: ""; position: absolute; left: 0; right: 0; height: var(--hole);
+  background: repeating-linear-gradient(90deg, transparent 0 10px, var(--paper) 10px 22px, transparent 22px 34px);
+  opacity: .9;
+  -webkit-mask: linear-gradient(#000, #000);
+}
+.strip::before { top: 6px; }
+.strip::after  { bottom: 6px; }
+.strip-row {
+  display: flex; width: max-content;
+  animation: marquee 38s linear infinite;
+}
+.strip-row span {
+  display: inline-flex; align-items: center; gap: 28px; padding-right: 28px;
+  font-size: clamp(20px, 2.6vw, 30px); font-weight: 800; white-space: nowrap;
+  font-variation-settings: "wdth" 120;
+}
+.strip-row span::after {
+  content: ""; width: 12px; height: 12px; background: var(--blue); transform: rotate(45deg); flex: none;
+}
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* =========================================================
+   SECTION HEADS
+   ========================================================= */
+.sec-head {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: 14px 40px; margin-bottom: clamp(40px, 6vw, 72px);
+  padding-bottom: 22px; border-bottom: 2px solid var(--ink);
+}
+.sec-title {
+  display: flex; align-items: center; gap: .3em;
+  font-size: clamp(44px, 7.6vw, 104px); font-weight: 900; line-height: .92; letter-spacing: -.02em;
+  font-variation-settings: "wdth" 122;
+}
+.marker { /* Premiere sequence marker */
+  width: .34em; height: .5em; flex: none; background: var(--blue);
+  clip-path: polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%);
+  transform: translateY(-.08em);
+}
+.sec-lede { max-width: 34ch; color: var(--muted); font-size: 17px; }
+
+/* =========================================================
+   WORK
+   ========================================================= */
+.work { background: var(--paper); }
+.reel {
+  display: grid;
+  grid-template-columns: minmax(0, 7.2fr) minmax(0, 4fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: center;
+}
+.reel + .reel { margin-top: clamp(72px, 9vw, 130px); }
+.reel-flip { grid-template-columns: minmax(0, 4fr) minmax(0, 7.2fr); }
+.reel-flip .screen-wrap { order: 2; }
+
+.screen-wrap { position: relative; }
+.screen-wrap::before { /* offset blue plate behind the monitor */
+  content: ""; position: absolute; inset: 0;
+  background: var(--blue); border-radius: calc(var(--radius) + 4px);
+  transform: translate(14px, 14px);
+  transition: transform .5s var(--ease);
+}
+.reel-flip .screen-wrap::before { transform: translate(-14px, 14px); }
+.reel:hover .screen-wrap::before { transform: translate(0, 0); }
+
+.screen {
+  --ar: 16 / 9;
+  position: relative; display: block; width: 100%;
+  aspect-ratio: var(--ar);
+  margin: 0 auto; padding: 0;
+  border: 2px solid var(--ink); border-radius: var(--radius);
+  background: var(--ink); color: #fff;
+  overflow: hidden; cursor: pointer;
+  transition: transform .5s var(--ease);
+}
+/* vertical edits: explicit size from height, centred in the column */
+.screen-wrap.is-vertical { --ph: min(76vh, 720px); display: flex; justify-content: center; }
+.screen-wrap.is-vertical::before { display: none; }
+.screen-wrap.is-vertical .screen {
+  height: var(--ph); width: min(100%, calc(var(--ph) * var(--arn, .5625)));
+  aspect-ratio: auto; margin: 0;
+  box-shadow: 14px 14px 0 var(--blue);
+  transition: transform .5s var(--ease), box-shadow .5s var(--ease);
+}
+.reel:hover .screen-wrap.is-vertical .screen { box-shadow: 4px 4px 0 var(--blue); }
+@media (max-width: 600px) {
+  .screen-wrap.is-vertical { --ph: min(70vh, 600px); }
+  .screen-wrap.is-vertical .screen { box-shadow: 8px 8px 0 var(--blue); }
+}
+.reel:hover .screen { transform: translate(-4px, -4px); }
+.reel-flip:hover .screen { transform: translate(4px, -4px); }
+
+.preview {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; opacity: 0;
+  transition: opacity .5s, transform 1.2s var(--ease);
+}
+.reel.has-video .preview { opacity: 1; }
+.reel:hover .preview { transform: scale(1.035); }
+
+/* Clapperboard placeholder */
+.slate {
+  position: absolute; inset: 0;
+  display: grid; grid-template-rows: auto 1fr auto;
+  background:
+    linear-gradient(rgb(255 255 255 / .04) 1px, transparent 1px) 0 0 / 100% 25%,
+    linear-gradient(135deg, #191917, #0B0B0A);
+  text-align: left;
+}
+.reel.has-video .slate { display: none; }
+.slate-bar {
+  height: clamp(26px, 9%, 46px);
+  background: repeating-linear-gradient(-55deg, #fff 0 22px, #000 22px 44px);
+  border-bottom: 2px solid #fff;
+}
+.slate-grid {
+  display: grid; grid-template-columns: 1fr 1fr; align-content: start;
+  padding: clamp(14px, 3vw, 30px); gap: clamp(10px, 2vw, 20px) 24px;
+}
+.slate-grid span {
+  display: grid; gap: 2px;
+  font-size: clamp(15px, 2vw, 26px); font-weight: 800; font-variation-settings: "wdth" 115;
+  padding-bottom: 8px; border-bottom: 1px solid rgb(255 255 255 / .25);
+}
+.slate-grid b { font-size: 12px; font-weight: 600; color: #A9A396; font-variation-settings: "wdth" 100; }
+.slate-grid .slate-wide { grid-column: 1 / -1; font-size: clamp(13px, 1.5vw, 18px); font-weight: 600; overflow-wrap: anywhere; }
+.slate-note {
+  margin: 0 clamp(14px, 3vw, 30px) clamp(14px, 3vw, 26px);
+  justify-self: start;
+  padding: 6px 12px; border-radius: 999px;
+  background: rgb(255 255 255 / .1); color: #E8E2D4;
+  font-size: 13px; font-weight: 600;
+}
+
+.play {
+  position: absolute; left: 50%; top: 50%;
+  width: clamp(68px, 9vw, 104px); aspect-ratio: 1;
+  translate: -50% -50%;
+  display: grid; place-items: center;
+  border-radius: 50%; background: var(--blue); color: #fff;
+  box-shadow: 0 0 0 0 rgb(36 64 255 / .5), 0 10px 30px -8px rgb(0 0 0 / .6);
+  transition: scale .45s var(--ease), background .3s, box-shadow .45s var(--ease);
+}
+.play svg { width: 40%; fill: currentColor; margin-left: 6%; }
+.reel:hover .play, .screen:focus-visible .play {
+  scale: 1.12; background: #fff; color: var(--blue);
+  box-shadow: 0 0 0 14px rgb(36 64 255 / .35), 0 10px 30px -8px rgb(0 0 0 / .6);
+}
+.reel.previewing .play { scale: .7; opacity: .85; }
+.reel.has-video .slate + .play { box-shadow: 0 0 0 0 transparent; }
+
+.screen-tc {
+  position: absolute; right: 14px; top: 14px;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 5px 10px; border-radius: 6px;
+  background: rgb(0 0 0 / .62); color: #fff;
+  font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: .02em;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.reel:not(.has-video) .slate ~ .screen-tc { top: auto; bottom: 14px; }
+.screen-tc .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+.reel.previewing .screen-tc .dot { background: #E5202E; }
+
+.scrub { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: rgb(255 255 255 / .18); opacity: 0; transition: opacity .3s; }
+.scrub span { display: block; height: 100%; width: var(--p, 0%); background: var(--blue); }
+.reel.previewing .scrub { opacity: 1; }
+
+.reel-info { display: grid; gap: 16px; justify-items: start; }
+.reel-seq {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-weight: 700; font-size: 15px; color: var(--blue);
+  font-variation-settings: "wdth" 110;
+}
+.reel-seq::before {
+  content: ""; width: 12px; height: 16px; background: var(--blue);
+  clip-path: polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%);
+}
+.reel-title {
+  font-size: clamp(30px, 3.4vw, 46px); line-height: 1.02; font-weight: 900; letter-spacing: -.015em;
+  font-variation-settings: "wdth" 112;
+}
+.reel-desc { color: var(--ink-2); max-width: 42ch; }
+.reel-meta { margin: 4px 0 6px; width: 100%; display: grid; border-top: 2px solid var(--ink); }
+.reel-meta div {
+  display: flex; justify-content: space-between; gap: 16px;
+  padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 15px;
+}
+.reel-meta dt { color: var(--muted); }
+.reel-meta dd { margin: 0; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.work-more {
+  margin-top: clamp(64px, 8vw, 110px);
+  text-align: center; font-size: clamp(18px, 2vw, 22px); font-weight: 600;
+}
+.work-more a { color: var(--blue); font-weight: 800; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+.work-more a:hover { color: var(--ink); }
+
+@media (max-width: 900px) {
+  .reel, .reel-flip { grid-template-columns: minmax(0, 1fr); }
+  .reel-flip .screen-wrap { order: 0; }
+  .screen-wrap::before, .reel-flip .screen-wrap::before { transform: translate(8px, 8px); }
+  .reel-info { padding-top: 10px; }
+}
+@media (max-width: 560px) {
+  .slate-bar { height: 22px; }
+  .slate-grid { grid-template-columns: 1fr 1fr; gap: 8px 14px; padding: 10px 14px; }
+  .slate-grid span { padding-bottom: 5px; font-size: 15px; }
+  .slate-grid .slate-wide { display: none; }
+  .play { width: 60px; top: 58%; }
+  .slate-note { font-size: 11.5px; margin: 0 12px 12px; }
+  .screen-tc { font-size: 11px; right: 10px; top: 10px; }
+  .reel:not(.has-video) .slate ~ .screen-tc { display: none; }
+}
+
+/* =========================================================
+   ABOUT
+   ========================================================= */
+.about { background: var(--paper-2); border-block: 2px solid var(--ink); }
+.about-grid {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(40px, 6vw, 96px); align-items: center;
+}
+.monitor {
+  margin: 0; position: relative;
+  border: 2px solid var(--ink); border-radius: 18px; overflow: hidden;
+  background: var(--ink);
+  box-shadow: 12px 12px 0 var(--ink);
+  rotate: -1.5deg;
+  transition: rotate .6s var(--ease);
+}
+.monitor:hover { rotate: 0deg; }
+.monitor-screen {
+  position: relative; aspect-ratio: 4 / 5; overflow: hidden;
+  background:
+    radial-gradient(circle at 30% 25%, #3550FF 0, var(--blue) 35%, var(--blue-deep) 100%);
+}
+.portrait { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+.monogram {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font-size: clamp(120px, 20vw, 260px); font-weight: 900; color: var(--paper);
+  font-variation-settings: "wdth" 62; letter-spacing: -.04em; line-height: 1;
+  text-shadow: 10px 10px 0 var(--ink);
+  transition: font-variation-settings .8s var(--ease);
+}
+.monitor:hover .monogram { font-variation-settings: "wdth" 125; }
+.monitor.has-photo .monogram { display: none; }
+.safe { position: absolute; z-index: 2; border: 1px solid rgb(255 255 255 / .45); pointer-events: none; }
+.safe-a { inset: 5%; }
+.safe-t { inset: 10%; border-style: dashed; border-color: rgb(255 255 255 / .3); }
+.cross { position: absolute; z-index: 2; left: 50%; top: 50%; width: 26px; height: 26px; translate: -50% -50%; }
+.cross::before, .cross::after { content: ""; position: absolute; background: rgb(255 255 255 / .7); }
+.cross::before { left: 50%; top: 0; bottom: 0; width: 1px; }
+.cross::after  { top: 50%; left: 0; right: 0; height: 1px; }
+.mon-tl, .mon-tr, .mon-bl {
+  position: absolute; z-index: 3; color: #fff; font-size: 12px; font-weight: 700;
+  font-variant-numeric: tabular-nums; letter-spacing: .03em;
+  display: inline-flex; align-items: center; gap: 6px;
+  text-shadow: 0 1px 2px rgb(0 0 0 / .4);
+}
+.mon-tl { left: 7%; top: 6.5%; }
+.mon-tr { right: 7%; top: 6.5%; }
+.mon-bl { left: 7%; bottom: 6.5%; }
+.monitor-bar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 16px; color: #D9D2C2; font-size: 13px; font-weight: 600;
+}
+.monitor-btns { display: flex; gap: 6px; }
+.monitor-btns i { width: 22px; height: 8px; border-radius: 4px; background: #3A3832; }
+.monitor-btns i.on { background: var(--blue); }
+
+.hello {
+  font-size: clamp(64px, 11vw, 150px); font-weight: 900; line-height: .85; letter-spacing: -.03em;
+  font-variation-settings: "wdth" 125;
+  color: var(--blue);
+  text-shadow: 5px 5px 0 var(--ink);
+  margin-bottom: clamp(22px, 3vw, 34px);
+}
+.about-intro { font-size: clamp(18px, 1.7vw, 21px); line-height: 1.55; max-width: 56ch; margin-bottom: 30px; }
+.facts { margin: 0; border-top: 2px solid var(--ink); }
+.facts div {
+  display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 16px;
+  padding: 13px 0; border-bottom: 1px solid var(--rule);
+  transition: padding-left .3s var(--ease), background .3s;
+}
+.facts div:hover { padding-left: 10px; background: linear-gradient(90deg, rgb(36 64 255 / .08), transparent); }
+.facts dt { color: var(--muted); font-size: 15px; }
+.facts dd { margin: 0; font-weight: 700; overflow-wrap: break-word; }
+.facts a { color: var(--blue); text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.facts a:hover { color: var(--ink); }
+
+@media (max-width: 900px) {
+  .about-grid { grid-template-columns: minmax(0, 1fr); }
+  .monitor { max-width: 440px; width: 100%; justify-self: center; box-shadow: 8px 8px 0 var(--ink); }
+}
+@media (max-width: 480px) {
+  .facts div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .hello { text-shadow: 3px 3px 0 var(--ink); }
+}
+
+/* =========================================================
+   SERVICES (as timeline tracks)
+   ========================================================= */
+.services { background: var(--paper); }
+.tracks {
+  display: grid; gap: 14px;
+  padding: 16px; border-radius: 18px;
+  background: var(--ink);
+  position: relative;
+}
+.svc { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; }
+.svc-head {
+  display: grid; align-content: center; justify-items: center; gap: 10px;
+  border-radius: 10px; background: #26251F; color: #CFC8B8;
+  font-weight: 800; font-size: 15px;
+}
+.svc-eye { width: 18px; height: 10px; border: 2px solid currentColor; border-radius: 50% / 60%; position: relative; }
+.svc-eye::after { content: ""; position: absolute; inset: 1px 5px; border-radius: 50%; background: currentColor; }
+.svc-lane { background: #121210; border-radius: 10px; padding: 6px; overflow: hidden; }
+.svc-clip {
+  --w: 74%;
+  width: var(--w); min-height: 100%;
+  border-radius: 8px;
+  padding: clamp(20px, 2.6vw, 32px) clamp(20px, 3vw, 40px);
+  display: grid; gap: 12px; align-content: start;
+  transition: width .7s var(--ease), background .4s;
+  position: relative;
+}
+/* trim handles */
+.svc-clip::before, .svc-clip::after {
+  content: ""; position: absolute; top: 10px; bottom: 10px; width: 4px; border-radius: 2px;
+  background: currentColor; opacity: .3;
+}
+.svc-clip::before { left: 7px; }
+.svc-clip::after  { right: 7px; }
+.svc:hover .svc-clip, .svc:focus-within .svc-clip { --w: 100%; }
+.svc:nth-child(2) .svc-clip { --w: 62%; }
+.svc:nth-child(3) .svc-clip { --w: 84%; }
+.svc:nth-child(n):hover .svc-clip { --w: 100%; }
+.svc-clip h3 {
+  font-size: clamp(28px, 3.6vw, 50px); font-weight: 900; line-height: 1; letter-spacing: -.015em;
+  font-variation-settings: "wdth" 118;
+}
+.svc-clip p { max-width: 58ch; }
+.svc-blue  { background: var(--blue); color: #fff; }
+.svc-ink   { background: #3B3830; color: #fff; }
+.svc-cream { background: var(--paper); color: var(--ink); }
+.tags { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tags li {
+  padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: 600;
+  border: 1.5px solid currentColor;
+}
+
+@media (max-width: 760px) {
+  .tracks { padding: 10px; gap: 10px; }
+  .svc { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .svc-head {
+    grid-auto-flow: column; justify-content: start; gap: 10px;
+    padding: 8px 12px; border-radius: 10px 10px 0 0;
+  }
+  .svc-lane { border-radius: 0 0 10px 10px; }
+  .svc-clip, .svc:nth-child(n) .svc-clip { --w: 100%; }
+}
+
+/* =========================================================
+   CONTACT
+   ========================================================= */
+.contact {
+  background: var(--blue); color: #fff;
+  padding: clamp(80px, 11vw, 150px) var(--pad);
+  position: relative; overflow: hidden;
+}
+.contact::before { /* faint ruler at the top */
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 18px;
+  background-image:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / .55) 0 1.5px, transparent 1.5px 100%),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / .35) 0 1px, transparent 1px 100%);
+  background-size: 100px 18px, 20px 8px; background-repeat: repeat-x;
+}
+.contact-title {
+  font-size: clamp(44px, 8.2vw, 124px); font-weight: 900; line-height: .9; letter-spacing: -.025em;
+  font-variation-settings: "wdth" 118;
+  max-width: 14ch;
+}
+.contact-title span { display: block; color: var(--ink); margin-top: .12em; }
+.contact-lede { margin-top: 28px; font-size: clamp(18px, 1.8vw, 22px); max-width: 46ch; color: #E4E8FF; }
+
+.links { list-style: none; margin: clamp(48px, 6vw, 80px) 0 0; padding: 0; border-top: 2px solid #fff; }
+.links li { position: relative; border-bottom: 2px solid #fff; }
+.link-row {
+  position: relative; isolation: isolate;
+  display: grid; grid-template-columns: 56px minmax(0, 1fr) auto 56px; align-items: center; gap: 20px;
+  padding: clamp(20px, 2.6vw, 32px) 4px;
+  text-decoration: none; color: #fff;
+  overflow: hidden;
+}
+.link-row::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ink);
+  transform: scaleY(0); transform-origin: 50% 100%;
+  transition: transform .5s var(--ease);
+}
+.link-row:hover::before, .link-row:focus-visible::before { transform: scaleY(1); }
+.link-row:hover, .link-row:focus-visible { padding-inline: 20px; }
+.link-row { transition: padding .5s var(--ease); }
+.lr-icon svg { width: 40px; height: 40px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.lr-wa .lr-icon svg { fill: currentColor; stroke: none; }
+.lr-icon .fill { fill: currentColor; stroke: none; }
+.lr-name {
+  font-size: clamp(30px, 5vw, 68px); font-weight: 900; line-height: 1; letter-spacing: -.02em;
+  font-variation-settings: "wdth" 100;
+  transition: font-variation-settings .6s var(--ease);
+}
+.link-row:hover .lr-name { font-variation-settings: "wdth" 125; }
+.lr-val { font-size: clamp(14px, 1.4vw, 18px); font-weight: 600; color: #E4E8FF; overflow-wrap: break-word; text-align: right; }
+.lr-go {
+  width: 56px; height: 56px; border-radius: 50%; border: 2px solid #fff;
+  display: grid; place-items: center; justify-self: end;
+  transition: background .3s, transform .5s var(--ease);
+}
+.lr-go svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; }
+.link-row:hover .lr-go { background: var(--blue); border-color: var(--blue); transform: rotate(45deg); }
+
+.copy {
+  position: absolute; right: 76px; top: 50%; translate: 0 -50%;
+  min-height: 40px; padding: 0 16px; border-radius: 999px;
+  border: 2px solid #fff; background: transparent; color: #fff;
+  font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+  opacity: 0; pointer-events: none;
+  transition: opacity .3s, background .3s, color .3s;
+}
+.links li:hover .copy, .copy:focus-visible { opacity: 1; pointer-events: auto; }
+.copy:hover { background: #fff; color: var(--ink); }
+.copy.done { background: #fff; color: var(--blue); opacity: 1; }
+.links li:has(.copy):hover .lr-val { opacity: 0; }
+
+@media (max-width: 760px) {
+  .link-row { grid-template-columns: 40px minmax(0, 1fr) 44px; gap: 14px; row-gap: 4px; }
+  .lr-icon svg { width: 30px; height: 30px; }
+  .lr-val { grid-column: 2; grid-row: 2; text-align: left; font-size: 14px; }
+  .lr-go { grid-column: 3; grid-row: 1 / span 2; width: 44px; height: 44px; }
+  .copy { position: static; translate: none; opacity: 1; pointer-events: auto; margin: 0 0 18px 58px; }
+  .links li:has(.copy):hover .lr-val { opacity: 1; }
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.foot { background: var(--ink); color: #CFC8B8; padding: 28px var(--pad); font-size: 15px; }
+.foot-in { display: flex; flex-wrap: wrap; gap: 10px 32px; align-items: center; }
+.foot-name { color: #fff; font-weight: 800; font-variation-settings: "wdth" 120; margin-right: auto; }
+.foot a { color: #fff; text-decoration: none; font-weight: 700; }
+.foot a:hover { color: #8FA0FF; }
+
+/* =========================================================
+   VIEWER (lightbox)
+   ========================================================= */
+.viewer {
+  width: min(1200px, 94vw); max-width: none; max-height: 94vh;
+  padding: 0; border: 0; background: transparent; color: #fff; overflow: visible;
+}
+.viewer::backdrop { background: rgb(8 10 30 / .86); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.viewer[open] { animation: viewerIn .45s var(--ease); }
+@keyframes viewerIn { from { opacity: 0; transform: translateY(24px) scale(.97); } }
+.viewer-in { background: var(--ink); border-radius: 16px; overflow: hidden; border: 2px solid #2A2925; }
+.viewer-top {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 10px 10px 18px; font-weight: 700; font-variation-settings: "wdth" 110;
+  border-bottom: 1px solid #2A2925;
+}
+.viewer-top span::before {
+  content: ""; display: inline-block; width: 10px; height: 13px; margin-right: 10px; background: var(--blue);
+  clip-path: polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%);
+}
+.viewer-close {
+  width: 44px; height: 44px; border-radius: 50%; border: 0; background: #26251F; color: #fff; cursor: pointer;
+  display: grid; place-items: center; transition: background .25s, transform .4s var(--ease);
+}
+.viewer-close:hover { background: var(--blue); transform: rotate(90deg); }
+.viewer-close svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2.4; fill: none; }
+.viewer-stage { position: relative; background: #000; display: grid; place-items: center; }
+.viewer-stage video { width: 100%; max-height: calc(94vh - 70px); background: #000; }
+.viewer-empty {
+  display: grid; gap: 8px; place-items: center; text-align: center;
+  padding: clamp(60px, 12vw, 140px) 24px; color: #CFC8B8;
+}
+.viewer-empty[hidden] { display: none; }
+.viewer-empty strong { color: #fff; font-size: clamp(22px, 3vw, 32px); font-weight: 900; font-variation-settings: "wdth" 115; }
+
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Akarsh Samudrala",
+    "jobTitle": ["Video Editor", "Social Media Manager", "Content Creator"],
+    "email": "mailto:akarshrao.samudrala7@gmail.com",
+    "address": { "@type": "PostalAddress", "addressCountry": "IN" },
+    "sameAs": ["https://www.instagram.com/_akarsshhh/"],
+    "knowsAbout": ["Video editing", "Adobe Premiere Pro", "Social media management", "Content creation"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#work">Skip to my work</a>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="nav" id="nav">
+    <div class="nav-in">
+      <a class="logo" href="#top" aria-label="Akarsh Samudrala, back to top">
+        <span class="logo-mark" aria-hidden="true"></span>Akarsh
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-ig" href="https://www.instagram.com/_akarsshhh/" target="_blank" rel="noopener">Instagram</a>
+      </nav>
+      <a class="btn btn-ink nav-cta" href="#contact">Let's Talk</a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero" aria-label="Introduction">
+      <!-- timeline ruler -->
+      <div class="ruler" id="ruler" aria-hidden="true"></div>
+
+      <div class="hero-body">
+        <p class="status"><span class="rec" aria-hidden="true"></span>Open for freelance edits</p>
+
+        <h1 class="hero-name" id="heroName" aria-label="Hi, I'm Akarsh.">
+          <span class="line" data-split>Hi, I'm</span>
+          <span class="line line-big" data-split>Akarsh.</span>
+        </h1>
+
+        <p class="hero-roles">Video Editor <i>·</i> Social Media Manager <i>·</i> Content Creator</p>
+
+        <div class="hero-ctas">
+          <a class="btn btn-blue" href="#work">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            Watch My Work
+          </a>
+          <a class="btn btn-line" href="#contact">Let's Talk</a>
+        </div>
+      </div>
+
+      <!-- timeline panel -->
+      <div class="timeline" id="timeline" aria-hidden="true">
+        <div class="track">
+          <span class="track-id">V2</span>
+          <div class="lane">
+            <span class="clip clip-title" style="--x:6%;--w:22%">Title</span>
+            <span class="clip clip-title" style="--x:63%;--w:18%">Lower third</span>
+          </div>
+        </div>
+        <div class="track">
+          <span class="track-id">V1</span>
+          <div class="lane">
+            <span class="clip clip-blue" style="--x:0%;--w:34%">Video editing</span>
+            <span class="clip clip-ink" style="--x:34.4%;--w:30%">Social media</span>
+            <span class="clip clip-blue" style="--x:64.8%;--w:35.2%">Content</span>
+          </div>
+        </div>
+        <div class="track">
+          <span class="track-id">A1</span>
+          <div class="lane">
+            <span class="clip clip-audio" style="--x:0%;--w:100%"><svg class="wave" id="wave" preserveAspectRatio="none"></svg></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- playhead spans ruler -> timeline -->
+      <div class="playhead" id="playhead" aria-hidden="true">
+        <span class="tc" id="tc">00:00:00:00</span>
+      </div>
+    </section>
+
+    <!-- ============ FILM STRIP ============ -->
+    <div class="strip" aria-hidden="true">
+      <div class="strip-row">
+        <span>Video Editing</span><span>Cinematic Edits</span><span>Reels &amp; Shorts</span><span>Social Media</span><span>Adobe Premiere Pro</span><span>Content Creation</span><span>Storytelling</span>
+        <span>Video Editing</span><span>Cinematic Edits</span><span>Reels &amp; Shorts</span><span>Social Media</span><span>Adobe Premiere Pro</span><span>Content Creation</span><span>Storytelling</span>
+      </div>
+    </div>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="band about" id="about" aria-labelledby="about-h">
+      <div class="wrap about-grid">
+        <!-- Program-monitor portrait. To add your photo, save it as assets/akarsh.jpg -->
+        <figure class="monitor">
+          <div class="monitor-screen">
+            <img class="portrait" src="assets/akarsh.jpg" alt="Portrait of Akarsh Samudrala" width="800" height="1000" loading="lazy">
+            <span class="monogram" aria-hidden="true">AS</span>
+            <span class="safe safe-a" aria-hidden="true"></span>
+            <span class="safe safe-t" aria-hidden="true"></span>
+            <span class="cross" aria-hidden="true"></span>
+            <span class="mon-tl" aria-hidden="true"><span class="rec"></span>REC</span>
+            <span class="mon-tr" aria-hidden="true">1080p · 25fps</span>
+            <span class="mon-bl" aria-hidden="true">Akarsh_Samudrala.mp4</span>
+          </div>
+          <figcaption class="monitor-bar">
+            <span>Program: Akarsh</span>
+            <span class="monitor-btns" aria-hidden="true"><i></i><i class="on"></i><i></i></span>
+          </figcaption>
+        </figure>
+
+        <div class="about-text">
+          <h2 id="about-h" class="hello">Hello!</h2>
+          <p class="about-intro">I'm Akarsh, a 17-year-old video editor from India. I got into editing because I love the moment a set of clips turns into something people want to watch twice: the right cut on the beat, a clean transition, sound that hits. I spend most of my time in Premiere Pro, building cinematic edits and short-form content made for the way people actually scroll.</p>
+
+          <dl class="facts">
+            <div><dt>Name</dt><dd>Akarsh Samudrala</dd></div>
+            <div><dt>Age</dt><dd>17</dd></div>
+            <div><dt>Based in</dt><dd>India</dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:akarshrao.samudrala7@gmail.com">akarshrao.samudrala7<wbr>@gmail.com</a></dd></div>
+            <div><dt>WhatsApp</dt><dd><a class="wa-link" href="https://wa.me/919391997546" target="_blank" rel="noopener">Chat on WhatsApp</a></dd></div>
+            <div><dt>Role</dt><dd>Video Editor · Social Media Manager · Content Creator</dd></div>
+            <div><dt>Software</dt><dd>Adobe Premiere Pro</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WORK ============ -->
+    <section class="band work" id="work" aria-labelledby="work-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="work-h" class="sec-title"><span class="marker" aria-hidden="true"></span>My work</h2>
+          <p class="sec-lede">Two edits, cut in Adobe Premiere Pro. Press play, and turn the sound on.</p>
+        </div>
+
+        <!--
+          HOW TO ADD YOUR VIDEOS
+          1. Put your files in the /videos folder, named exactly:
+               sequence-01.mp4   (and optional thumbnail sequence-01.jpg)
+               sequence-02.mp4   (and optional thumbnail sequence-02.jpg)
+          2. Change the title and description text below.
+          The player works out the shape (landscape or vertical) and the duration by itself.
+        -->
+
+        <article class="reel" data-src="videos/sequence-01.mp4" data-poster="videos/sequence-01.jpg" data-title="Sequence 01">
+          <div class="screen-wrap">
+            <button class="screen" type="button" aria-label="Play Sequence 01">
+              <video class="preview" muted playsinline preload="metadata"></video>
+              <span class="slate" aria-hidden="true">
+                <span class="slate-bar"></span>
+                <span class="slate-grid">
+                  <span><b>Prod.</b>Sequence 01</span>
+                  <span><b>Editor</b>Akarsh S.</span>
+                  <span class="slate-wide"><b>File</b>videos/sequence-01.mp4</span>
+                </span>
+                <span class="slate-note">Video placeholder: add your first edit here</span>
+              </span>
+              <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+              <span class="screen-tc" aria-hidden="true"><span class="dot"></span><span class="tc-live">00:00:00:00</span></span>
+              <span class="scrub" aria-hidden="true"><span></span></span>
+            </button>
+          </div>
+          <div class="reel-info">
+            <span class="reel-seq">Sequence 01</span>
+            <h3 class="reel-title">Your first edit's title</h3>
+            <p class="reel-desc">Placeholder text. Replace this with a line or two about the edit: what it is, who it was for, and the feeling you were cutting for.</p>
+            <dl class="reel-meta">
+              <div><dt>Software</dt><dd>Adobe Premiere Pro</dd></div>
+              <div><dt>Format</dt><dd class="m-format">Add video</dd></div>
+              <div><dt>Length</dt><dd class="m-len">Add video</dd></div>
+            </dl>
+            <button class="btn btn-ink reel-play" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Play edit
+            </button>
+          </div>
+        </article>
+
+        <article class="reel reel-flip" data-src="videos/sequence-02.mp4" data-poster="videos/sequence-02.jpg" data-title="Sequence 02">
+          <div class="screen-wrap">
+            <button class="screen" type="button" aria-label="Play Sequence 02">
+              <video class="preview" muted playsinline preload="metadata"></video>
+              <span class="slate" aria-hidden="true">
+                <span class="slate-bar"></span>
+                <span class="slate-grid">
+                  <span><b>Prod.</b>Sequence 02</span>
+                  <span><b>Editor</b>Akarsh S.</span>
+                  <span class="slate-wide"><b>File</b>videos/sequence-02.mp4</span>
+                </span>
+                <span class="slate-note">Video placeholder: add your second edit here</span>
+              </span>
+              <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+              <span class="screen-tc" aria-hidden="true"><span class="dot"></span><span class="tc-live">00:00:00:00</span></span>
+              <span class="scrub" aria-hidden="true"><span></span></span>
+            </button>
+          </div>
+          <div class="reel-info">
+            <span class="reel-seq">Sequence 02</span>
+            <h3 class="reel-title">Your second edit's title</h3>
+            <p class="reel-desc">Placeholder text. Replace this with a line or two about the edit: what it is, who it was for, and the feeling you were cutting for.</p>
+            <dl class="reel-meta">
+              <div><dt>Software</dt><dd>Adobe Premiere Pro</dd></div>
+              <div><dt>Format</dt><dd class="m-format">Add video</dd></div>
+              <div><dt>Length</dt><dd class="m-len">Add video</dd></div>
+            </dl>
+            <button class="btn btn-ink reel-play" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Play edit
+            </button>
+          </div>
+        </article>
+
+        <p class="work-more">More of my edits live on Instagram:
+          <a href="https://www.instagram.com/_akarsshhh/" target="_blank" rel="noopener">@_akarsshhh</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="band services" id="services" aria-labelledby="services-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="services-h" class="sec-title"><span class="marker" aria-hidden="true"></span>What I can do for you</h2>
+          <p class="sec-lede">Three services, laid out like tracks on a timeline.</p>
+        </div>
+
+        <div class="tracks">
+          <article class="svc">
+            <div class="svc-head"><span class="svc-id">V1</span><span class="svc-eye" aria-hidden="true"></span></div>
+            <div class="svc-lane">
+              <div class="svc-clip svc-blue">
+                <h3>Video Editing</h3>
+                <p>Cinematic edits, reels, shorts and YouTube videos. Cutting for pace and rhythm, smooth transitions, colour, text and sound design, all in Adobe Premiere Pro.</p>
+                <ul class="tags"><li>Reels &amp; Shorts</li><li>Cinematic edits</li><li>Sound design</li><li>Colour</li></ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="svc">
+            <div class="svc-head"><span class="svc-id">V2</span><span class="svc-eye" aria-hidden="true"></span></div>
+            <div class="svc-lane">
+              <div class="svc-clip svc-ink">
+                <h3>Social Media Management</h3>
+                <p>Keeping your page active and consistent: planning what to post, writing captions, scheduling, and making sure every post looks like it belongs to the same brand.</p>
+                <ul class="tags"><li>Content planning</li><li>Captions</li><li>Scheduling</li><li>Consistent look</li></ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="svc">
+            <div class="svc-head"><span class="svc-id">A1</span><span class="svc-eye" aria-hidden="true"></span></div>
+            <div class="svc-lane">
+              <div class="svc-clip svc-cream">
+                <h3>Content Creation</h3>
+                <p>Ideas built for the feed: coming up with concepts and hooks, shooting short-form content, and turning it into posts people stop scrolling for.</p>
+                <ul class="tags"><li>Concepts &amp; hooks</li><li>Short-form video</li><li>Trends</li></ul>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact" aria-labelledby="contact-h">
+      <div class="wrap">
+        <h2 id="contact-h" class="contact-title">Have a project in mind? <span>Let's create something amazing.</span></h2>
+        <p class="contact-lede">Send me your footage, your idea or just a message. I usually reply on WhatsApp first.</p>
+
+        <ul class="links">
+          <li>
+            <a class="link-row wa-link lr-wa" href="https://wa.me/919391997546" target="_blank" rel="noopener">
+              <span class="lr-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg></span>
+              <span class="lr-name">WhatsApp</span>
+              <span class="lr-val wa-text">+91 93919 97546</span>
+              <span class="lr-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="link-row" href="https://www.instagram.com/_akarsshhh/" target="_blank" rel="noopener">
+              <span class="lr-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" class="fill"/></svg></span>
+              <span class="lr-name">Instagram</span>
+              <span class="lr-val">@_akarsshhh</span>
+              <span class="lr-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="link-row" href="mailto:akarshrao.samudrala7@gmail.com">
+              <span class="lr-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg></span>
+              <span class="lr-name">Email</span>
+              <span class="lr-val">akarshrao.samudrala7<wbr>@gmail.com</span>
+              <span class="lr-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+            </a>
+            <button class="copy" id="copyEmail" type="button" data-copy="akarshrao.samudrala7@gmail.com">Copy email</button>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <span class="foot-name">Akarsh Samudrala</span>
+      <span>Video editor, India</span>
+      <a href="#top">Back to top ↑</a>
+      <span>© <span id="year">2026</span></span>
+    </div>
+  </footer>
+
+  <!-- ============ VIDEO LIGHTBOX ============ -->
+  <dialog class="viewer" id="viewer" aria-labelledby="viewerTitle">
+    <div class="viewer-in">
+      <div class="viewer-top">
+        <span id="viewerTitle">Sequence 01</span>
+        <button class="viewer-close" id="viewerClose" type="button" aria-label="Close video">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="viewer-stage">
+        <video id="viewerVideo" controls playsinline preload="none"></video>
+        <div class="viewer-empty" id="viewerEmpty" hidden>
+          <strong>This edit hasn't been added yet.</strong>
+          <span>Drop the file into the videos folder to make it play here.</span>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+/* Akarsh Samudrala | portfolio
+   ------------------------------------------------------------------
+   CONTACT SETTINGS: change these and every link on the site updates.
+   ------------------------------------------------------------------ */
+const CONTACT = {
+  whatsapp: '919391997546',            // country code + number, digits only
+  whatsappDisplay: '+91 93919 97546',
+  whatsappMessage: "Hi Akarsh! I saw your portfolio and I'd like to talk about a project.",
+  email: 'akarshrao.samudrala7@gmail.com',
+  instagram: 'https://www.instagram.com/_akarsshhh/'
+};
+
+{
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const FPS = 25;
+
+  /* ---------- Contact links ---------- */
+  const waHref = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(CONTACT.whatsappMessage)}`;
+  $$('.wa-link').forEach(a => { a.href = waHref; });
+  $$('.wa-text').forEach(el => { el.textContent = CONTACT.whatsappDisplay; });
+  $$('a[href^="mailto:"]').forEach(a => { a.href = `mailto:${CONTACT.email}`; });
+
+  const yearEl = $('#year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* ---------- Timecode helper ---------- */
+  const tc = secs => {
+    const s = Math.max(0, secs);
+    const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = Math.floor(s % 60);
+    const f = Math.floor((s % 1) * FPS);
+    return [h, m, sec, f].map(n => String(n).padStart(2, '0')).join(':');
+  };
+  const shortLen = secs => {
+    const m = Math.floor(secs / 60), s = Math.round(secs % 60);
+    return m ? `${m} min ${String(s).padStart(2, '0')} s` : `${s} s`;
+  };
+
+  /* ---------- Nav ---------- */
+  const nav = $('#nav');
+  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 20);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const menuBtn = $('#menuBtn');
+  const navLinks = $('#navLinks');
+  const setMenu = open => {
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    navLinks.classList.toggle('open', open);
+    document.body.classList.toggle('menu-open', open);
+  };
+  menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+  navLinks.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  matchMedia('(min-width: 861px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+
+  /* ---------- Hero: split the name into letters ---------- */
+  $$('[data-split]').forEach(line => {
+    const text = line.textContent;
+    line.textContent = '';
+    for (const c of text) {
+      const span = document.createElement('span');
+      if (c === ' ') { span.className = 'sp'; span.innerHTML = '&nbsp;'; }
+      else { span.className = 'ch'; span.textContent = c; }
+      span.setAttribute('aria-hidden', 'true');
+      line.appendChild(span);
+    }
+  });
+  const letters = $$('.hero-name .ch');
+  const revealAll = () => letters.forEach(l => l.classList.add('in'));
+
+  /* ---------- Hero: ruler labels + waveform ---------- */
+  const ruler = $('#ruler');
+  const drawRuler = () => {
+    const w = ruler.clientWidth;
+    const step = w < 600 ? 200 : 100;
+    let html = '';
+    for (let x = 0, i = 0; x < w - 40; x += step, i++) {
+      html += `<span style="left:${x}px">${tc(i * (step / 100) * 2).slice(3, 8)}</span>`;
+    }
+    ruler.innerHTML = html;
+  };
+
+  const wave = $('#wave');
+  const drawWave = () => {
+    const W = wave.clientWidth, H = wave.clientHeight;
+    if (!W || !H) return;
+    wave.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const bar = 3, gap = 2;
+    let d = '';
+    for (let x = 0, i = 0; x < W; x += bar + gap, i++) {
+      const v = 0.18 + 0.82 * Math.abs(Math.sin(i * 0.31) * Math.sin(i * 0.077 + 1.3) * (0.6 + 0.4 * Math.sin(i * 1.7)));
+      const h = Math.max(2, v * (H - 6));
+      d += `<rect x="${x}" y="${(H - h) / 2}" width="${bar}" height="${h}" rx="1"/>`;
+    }
+    wave.innerHTML = d;
+  };
+
+  /* ---------- Hero: playhead ---------- */
+  const hero = $('#hero');
+  const timeline = $('#timeline');
+  const playhead = $('#playhead');
+  const tcEl = $('#tc');
+  let bounds = { a: 0, b: 1 };
+  let rulerLeft = 0;
+  let letterXs = [];
+  const measure = () => {
+    const h = hero.getBoundingClientRect();
+    const t = timeline.getBoundingClientRect();
+    bounds = { a: t.left - h.left + 48, b: t.right - h.left - 2 };
+    rulerLeft = ruler.getBoundingClientRect().left - h.left;
+    letterXs = letters.map(l => l.getBoundingClientRect().left - h.left);
+    drawRuler();
+    drawWave();
+  };
+
+  let x = 0, intro = true, scrubbing = false, running = true, last = performance.now();
+  const LOOP_SECONDS = 24;       // how long one slow pass across the timeline takes
+  const INTRO_MS = 1700;         // first sweep that reveals the name
+  let introStart = null;
+
+  const place = px => {
+    x = px;
+    playhead.style.setProperty('--px', `${px}px`);
+    playhead.classList.toggle('flip', px > bounds.b - 130);
+    // 100px on the ruler = 2 seconds, same scale as the ruler labels
+    tcEl.textContent = tc(((px - rulerLeft) / 100) * 2);
+  };
+
+  const tick = now => {
+    if (!running) return;
+    const dt = Math.min(64, now - last); last = now;
+    if (intro) {
+      if (introStart === null) introStart = now;
+      const p = Math.min(1, (now - introStart) / INTRO_MS);
+      const eased = 1 - Math.pow(1 - p, 3);
+      place(bounds.a + eased * (bounds.b - bounds.a));
+      letters.forEach((l, i) => { if (letterXs[i] <= x) l.classList.add('in'); });
+      if (p >= 1) { intro = false; revealAll(); }
+    } else if (!scrubbing) {
+      let nx = x + (bounds.b - bounds.a) / (LOOP_SECONDS * 1000) * dt;
+      if (nx > bounds.b) nx = bounds.a;
+      place(nx);
+    }
+    requestAnimationFrame(tick);
+  };
+
+  const startHero = () => {
+    measure();
+    if (reduceMotion) {
+      revealAll();
+      place(bounds.a + (bounds.b - bounds.a) * 0.38);
+      return;
+    }
+    place(bounds.a);
+    setTimeout(revealAll, INTRO_MS + 1200); // safety net
+    requestAnimationFrame(t => { last = t; requestAnimationFrame(tick); });
+
+    // pause the loop when the hero is off screen
+    new IntersectionObserver(([e]) => {
+      const was = running;
+      running = e.isIntersecting || intro;
+      if (running && !was) { last = performance.now(); requestAnimationFrame(tick); }
+    }).observe(hero);
+
+    // scrub with the pointer
+    if (finePointer) {
+      hero.addEventListener('pointermove', e => {
+        if (intro || e.target.closest('a, button')) { scrubbing = false; hero.classList.remove('scrubbing'); return; }
+        const hx = e.clientX - hero.getBoundingClientRect().left;
+        if (hx < bounds.a || hx > bounds.b) return;
+        scrubbing = true;
+        hero.classList.add('scrubbing');
+        place(hx);
+      });
+      hero.addEventListener('pointerleave', () => { scrubbing = false; hero.classList.remove('scrubbing'); });
+    }
+  };
+
+  const ro = new ResizeObserver(() => { measure(); if (!intro) place(Math.min(Math.max(x, bounds.a), bounds.b)); });
+  ro.observe(hero);
+
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(startHero);
+  else addEventListener('load', startHero);
+
+  /* ---------- Work: video cards ---------- */
+  const reels = $$('.reel');
+  const viewer = $('#viewer');
+  const viewerVideo = $('#viewerVideo');
+  const viewerEmpty = $('#viewerEmpty');
+  const viewerTitle = $('#viewerTitle');
+
+  const loadReel = reel => {
+    if (reel.dataset.loaded) return;
+    reel.dataset.loaded = '1';
+    const video = $('.preview', reel);
+    const screen = $('.screen', reel);
+    const src = reel.dataset.src;
+    const poster = reel.dataset.poster;
+
+    if (poster) {
+      const img = new Image();
+      img.onload = () => { video.poster = poster; };
+      img.src = poster;
+    }
+
+    video.addEventListener('loadedmetadata', () => {
+      reel.classList.add('has-video');
+      reel.dataset.ok = '1';
+      const w = video.videoWidth, h = video.videoHeight;
+      if (w && h) {
+        const portrait = h > w;
+        const wrap = screen.parentElement;
+        screen.style.setProperty('--ar', `${w} / ${h}`);
+        wrap.style.setProperty('--arn', (w / h).toFixed(4));
+        wrap.classList.toggle('is-vertical', portrait);
+        const fmt = portrait ? 'Vertical' : (Math.abs(w / h - 1) < 0.05 ? 'Square' : 'Landscape');
+        $('.m-format', reel).textContent = `${fmt}, ${w}×${h}`;
+      }
+      if (isFinite(video.duration)) {
+        $('.m-len', reel).textContent = shortLen(video.duration);
+        $('.tc-live', reel).textContent = tc(video.duration);
+      }
+    }, { once: true });
+
+    video.addEventListener('error', () => {
+      reel.dataset.ok = '';
+      $('.m-format', reel).textContent = 'Add video';
+      $('.m-len', reel).textContent = 'Add video';
+    }, { once: true });
+
+    // "#t=0.1" makes browsers show the first frame when there is no thumbnail
+    video.src = `${src}#t=0.1`;
+  };
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { loadReel(e.target); io.unobserve(e.target); } });
+  }, { rootMargin: '400px 0px' });
+  reels.forEach(r => io.observe(r));
+
+  // muted hover preview on desktop
+  if (finePointer && !reduceMotion) {
+    reels.forEach(reel => {
+      const video = $('.preview', reel);
+      const bar = $('.scrub span', reel);
+      const live = $('.tc-live', reel);
+      const screen = $('.screen', reel);
+      const update = () => {
+        if (!video.duration || !reel.classList.contains('previewing')) return;
+        bar.style.setProperty('--p', `${(video.currentTime / video.duration) * 100}%`);
+        live.textContent = tc(video.currentTime);
+      };
+      video.addEventListener('timeupdate', update);
+      screen.addEventListener('pointerenter', () => {
+        if (!reel.dataset.ok) return;
+        reel.classList.add('previewing');
+        video.currentTime = 0;
+        video.play().catch(() => {});
+      });
+      screen.addEventListener('pointerleave', () => {
+        reel.classList.remove('previewing');
+        video.pause();
+        if (video.duration) live.textContent = tc(video.duration);
+      });
+    });
+  }
+
+  /* ---------- Viewer (lightbox) ---------- */
+  const openViewer = reel => {
+    loadReel(reel);
+    const ok = !!reel.dataset.ok;
+    viewerTitle.textContent = reel.dataset.title || 'Edit';
+    viewerEmpty.hidden = ok;
+    viewerVideo.hidden = !ok;
+    $('.preview', reel).pause();
+    reel.classList.remove('previewing');
+    if (ok) {
+      viewerVideo.src = reel.dataset.src;
+      const poster = $('.preview', reel).poster;
+      if (poster) viewerVideo.poster = poster; else viewerVideo.removeAttribute('poster');
+    }
+    if (typeof viewer.showModal === 'function') viewer.showModal();
+    else viewer.setAttribute('open', '');
+    document.body.style.overflow = 'hidden';
+    if (ok) viewerVideo.play().catch(() => {});
+  };
+  const closeViewer = () => {
+    viewerVideo.pause();
+    viewerVideo.removeAttribute('src');
+    viewerVideo.load();
+    if (viewer.open) viewer.close();
+    document.body.style.overflow = '';
+  };
+
+  reels.forEach(reel => {
+    $('.screen', reel).addEventListener('click', () => openViewer(reel));
+    $('.reel-play', reel).addEventListener('click', () => openViewer(reel));
+  });
+  $('#viewerClose').addEventListener('click', closeViewer);
+  viewer.addEventListener('click', e => { if (e.target === viewer) closeViewer(); });
+  viewer.addEventListener('close', () => {
+    viewerVideo.pause();
+    document.body.style.overflow = '';
+  });
+
+  /* ---------- Portrait photo (optional) ---------- */
+  const portrait = $('.portrait');
+  const monitor = $('.monitor');
+  if (portrait) {
+    const ok = () => monitor.classList.add('has-photo');
+    const fail = () => portrait.remove();
+    if (portrait.complete) { portrait.naturalWidth ? ok() : fail(); }
+    portrait.addEventListener('load', ok);
+    portrait.addEventListener('error', fail);
+  }
+
+  /* ---------- Copy email ---------- */
+  const copyBtn = $('#copyEmail');
+  copyBtn.addEventListener('click', async () => {
+    let done = false;
+    try { await navigator.clipboard.writeText(CONTACT.email); done = true; } catch (_) {
+      const t = document.createElement('textarea');
+      t.value = CONTACT.email; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { done = document.execCommand('copy'); } catch (__) {}
+      t.remove();
+    }
+    copyBtn.textContent = done ? 'Copied' : CONTACT.email;
+    copyBtn.classList.add('done');
+    setTimeout(() => { copyBtn.textContent = 'Copy email'; copyBtn.classList.remove('done'); }, 2000);
+  });
+}
+
+  </script>
+</body>
+</html>
